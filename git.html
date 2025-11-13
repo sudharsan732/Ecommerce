@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopEasy - Mini E-Commerce Portal</title>
+  <style>
+    :root{
+      --accent:#007bff;
+      --accent-light:#cce5ff;
+      --bg:#f8f9fa;
+      --text:#212529;
+      --muted:#6c757d;
+    }
+    body{font-family:'Segoe UI',Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+    header{background:var(--accent);color:white;display:flex;align-items:center;justify-content:space-between;padding:0.8rem 1rem;}
+    .brand{font-weight:700;font-size:1.3rem;letter-spacing:1px}
+    nav a{margin:0 0.5rem;text-decoration:none;color:white;font-weight:500;}
+    nav a:hover{text-decoration:underline;}
+    main{padding:1.5rem;max-width:1100px;margin:0 auto;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+    .card{border-radius:10px;background:white;box-shadow:0 2px 6px rgba(0,0,0,0.1);padding:1rem;transition:transform 0.2s;}
+    .card:hover{transform:translateY(-4px);}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:0.5rem;}
+    .actions{display:flex;gap:0.5rem;margin-top:0.6rem;}
+    button{padding:0.45rem 0.7rem;border-radius:6px;border:none;cursor:pointer;}
+    button.primary{background:var(--accent);color:white;}
+    button.secondary{background:var(--accent-light);color:var(--text)}
+    footer{padding:1rem;text-align:center;color:var(--muted);background:white;border-top:1px solid #dee2e6;margin-top:2rem;}
+    label{display:block;font-size:0.85rem;margin-top:0.6rem;}
+    input,textarea,select{width:100%;padding:0.5rem;border:1px solid #ccc;border-radius:6px;}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;}
+    .modal.active{display:flex;}
+    .modal .inner{background:white;padding:1rem;border-radius:10px;max-width:420px;width:100%;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+    .topbar{display:flex;gap:0.5rem;align-items:center;}
+    .small{font-size:0.85rem;color:var(--muted)}
+    .chip{display:inline-block;padding:0.25rem 0.5rem;border-radius:999px;background:var(--accent-light);margin:0.2rem}
+    h2,h3{color:var(--accent)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ShopEasy</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#about">About Us</a>
+      <a href="#orders" id="navOrders">Orders</a>
+      <a href="#wishlist" id="navWishlist">Wishlist</a>
+    </nav>
+    <div class="topbar">
+      <button id="btnLogin" class="secondary">Login</button>
+      <button id="btnRegister" class="primary">Register</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home">
+      <h2>Welcome to ShopEasy</h2>
+      <img src="https://img.freepik.com/free-photo/shopping-concept-close-up-portrait-young-beautiful-attractive-redhair-girl-smiling-looking-camera_1258-118763.jpg?semt=ais_hybrid&w=740&q=80"/>
+      <p class="small">A colorful e-commerce demo. Use Register/Login to access features like Orders, Wishlist, and Reviews.</p>
+    </section>
+
+    <section id="products">
+      <h3>Featured Products</h3>
+      <div class="grid" id="productList"></div>
+    </section>
+
+    <section id="orders">
+      <h3>Your Orders</h3>
+      <div id="ordersList" class="small">No orders yet.</div>
+    </section>
+
+    <section id="wishlist">
+      <h3>Wishlist</h3>
+      <div id="wishlistList" class="small">Wishlist is empty.</div>
+    </section>
+
+    <section id="reviews">
+      <h3>Comments & Reviews</h3>
+      <form id="reviewForm">
+        <label>Name</label>
+        <input id="revName" required />
+        <label>Rating</label>
+        <select id="revRating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <label>Comment</label>
+        <textarea id="revComment" rows="3"></textarea>
+        <button type="submit" class="primary" style="margin-top:0.6rem;">Submit Review</button>
+      </form>
+      <div id="reviewsList" class="small"></div>
+    </section>
+
+    <section id="contact">
+      <h3>Customer Care</h3>
+      <p>Email: support@shopeasy.example | Phone: +91-12345-67890</p>
+      <h4>Report an Issue</h4>
+      <form id="reportForm">
+        <label>Subject</label>
+        <input id="repSubject" required />
+        <label>Details</label>
+        <textarea id="repDetails" rows="3" required></textarea>
+        <button type="submit" class="secondary" style="margin-top:0.6rem;">Send Report</button>
+      </form>
+      <div id="reportResult" class="small"></div>
+    </section>
+
+    <section id="about">
+      <h2>About Us</h2>
+<p>We are a small but passionate team dedicated to bringing you the best online shopping experience. Our goal is to provide quality products, reliable service, and great customer support.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 ShopEasy — Mini E-Commerce Portal Assignment
+  </footer>
+
+  <script>
+    const PRODUCTS=[
+      {id:1,name:'Wireless Headphones',price:1299,desc:'Bluetooth over-ear',img:'https://as1.ftcdn.net/v2/jpg/03/14/26/50/1000_F_314265062_9wZuJ5GxagRBhkAObvAtV0ex0o4CXPvX.jpg'},
+      {id:2,name:'Smart Watch',price:2599,desc:'Heart-rate monitor',img:'https://t4.ftcdn.net/jpg/06/60/68/37/240_F_660683718_qo0q1V2RuLO56S7cu4VMb078m10U6WW8.jpg'},
+      {id:3,name:'Gaming Mouse',price:799,desc:'RGB, 7200 DPI',img:'https://t4.ftcdn.net/jpg/17/01/82/19/240_F_1701821928_HNqWjDF3c3N2wgTNauR4KGm3MAIDGOmr.jpg'},
+      {id:4,name:'Portable Charger',price:1199,desc:'20000 mAh',img:'https://m.media-amazon.com/images/I/51zbwQ65j6L.jpg'}
+    ];
+    const storage={get:(k,def)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(def)),set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+    let users=storage.get('users',[]),currentUser=storage.get('currentUser',null),orders=storage.get('orders',[]),wishlist=storage.get('wishlist',[]),reviews=storage.get('reviews',[]);
+    function saveAll(){storage.set('users',users);storage.set('currentUser',currentUser);storage.set('orders',orders);storage.set('wishlist',wishlist);storage.set('reviews',reviews)}
+
+    function renderProducts(){const el=document.getElementById('productList');el.innerHTML='';PRODUCTS.forEach(p=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<img src="${p.img}" alt="${p.name}"><strong>${p.name}</strong><div class='small'>${p.desc}</div><div class='small'>Rs ${p.price}</div>`;const a=document.createElement('div');a.className='actions';const b1=document.createElement('button');b1.className='primary';b1.textContent='Buy';b1.onclick=()=>placeOrder(p.id);const b2=document.createElement('button');b2.className='secondary';b2.textContent='Wishlist';b2.onclick=()=>toggleWishlist(p.id);a.append(b1,b2);c.append(a);el.append(c);});}
+    function renderOrders(){const el=document.getElementById('ordersList');el.innerHTML=orders.length?orders.map(o=>`<div class='chip'>${o.name} - Rs ${o.price}</div>`).join(' '):'No orders yet.';}
+    function renderWishlist(){const el=document.getElementById('wishlistList');el.innerHTML=wishlist.length?wishlist.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return`<div class='chip'>${p.name}</div>`}).join(' '):'Wishlist is empty.';}
+    function renderReviews(){const el=document.getElementById('reviewsList');el.innerHTML=reviews.length?reviews.map(r=>`<div class='card small'><strong>${r.name}</strong> - ${r.rating}/5<br>${r.comment}</div>`).join(''):'No reviews yet.';}
+    function placeOrder(pid){if(!currentUser){alert('Login first');return;}const p=PRODUCTS.find(x=>x.id===pid);orders.push({id:Date.now(),name:p.name,price:p.price});saveAll();renderOrders();alert('Order placed');}
+    function toggleWishlist(pid){if(!wishlist.includes(pid))wishlist.push(pid);else wishlist=wishlist.filter(x=>x!==pid);saveAll();renderWishlist();}
+
+    document.getElementById('reviewForm').onsubmit=e=>{e.preventDefault();reviews.push({name:revName.value,rating:revRating.value,comment:revComment.value});saveAll();renderReviews();e.target.reset();};
+    document.getElementById('reportForm').onsubmit=e=>{e.preventDefault();reportResult.textContent='Report sent! Ref: '+Date.now();e.target.reset();};
+
+    renderProducts();renderOrders();renderWishlist();renderReviews();
+  </script>
+</body>
+</html>
